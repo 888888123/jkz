@@ -1,46 +1,72 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>健康证查验</title>
+<title>从业人员健康检查合格证明 - 查验结果</title>
 <style>*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f0f4f8;color:#222;padding:20px;min-height:100vh;display:flex;flex-direction:column;align-items:center}
-.head{width:100%;max-width:640px;background:#1a3d6e;color:#fff;padding:20px 24px;border-radius:14px 14px 0 0;text-align:center}
-.head h1{font-size:20px;font-weight:700}.head .sub{font-size:13px;opacity:.85;margin-top:6px}
-.card{width:100%;max-width:640px;background:#fff;border-radius:0 0 14px 14px;padding:24px;box-shadow:0 4px 20px rgba(0,0,0,.08)}
-.result-badge{text-align:center;margin-bottom:20px}
-.result-badge .ok{display:inline-block;background:#e8f7ee;color:#1a8a4a;font-size:22px;font-weight:700;padding:10px 32px;border-radius:24px}
-.result-badge .fail{display:inline-block;background:#fdeae9;color:#c3272b;font-size:22px;font-weight:700;padding:10px 32px;border-radius:24px}
-table{width:100%;border-collapse:collapse}td{padding:12px 8px;font-size:15px;border-bottom:1px solid #eef1f5}
-td:first-child{color:#666;width:110px;white-space:nowrap}td:last-child{color:#111;font-weight:500;word-break:break-all}
-.footer{margin-top:20px;text-align:center;color:#999;font-size:12px}
-.err{text-align:center;padding:40px;color:#c3272b;font-size:16px;line-height:2}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f0f3f7;color:#222;padding:16px;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+.govbar{width:100%;max-width:640px;display:flex;align-items:center;justify-content:space-between;background:#f4f7fb;border:1px solid #d6dfeb;border-radius:10px 10px 0 0;padding:8px 16px;font-size:12px;color:#5b6b80}
+.govbar .r{color:#93a1b4}
+.head{width:100%;max-width:640px;background:linear-gradient(180deg,#1a4f8f,#1a3d6e);color:#fff;padding:22px 24px 18px;text-align:center}
+.crest{display:flex;justify-content:center;margin-bottom:10px}
+.head h1{font-size:19px;font-weight:700;letter-spacing:.5px}
+.head .sub{font-size:12px;opacity:.86;margin-top:8px;line-height:1.6}
+.refbar{width:100%;max-width:640px;display:flex;justify-content:space-between;gap:8px;background:#eaeff6;border:1px solid #d6dfeb;border-top:none;padding:7px 16px;font-size:12px;color:#4a5c73}
+.card{width:100%;max-width:640px;background:#fff;padding:24px;border:1px solid #d6dfeb;border-top:none;box-shadow:0 2px 10px rgba(20,40,70,.05)}
+.result-badge{text-align:center;margin-bottom:18px}
+.result-badge .ok{display:inline-block;background:#e8f7ee;color:#1a8a4a;font-size:22px;font-weight:700;padding:10px 30px;border-radius:6px;border:1px solid #b7e2c6}
+.result-badge .fail{display:inline-block;background:#fdeae9;color:#c3272b;font-size:22px;font-weight:700;padding:10px 30px;border-radius:6px;border:1px solid #f0bdbb}
+table{width:100%;border-collapse:collapse}
+td{padding:11px 8px;font-size:15px;border-bottom:1px solid #eef1f5}
+td:first-child{color:#5a6878;width:108px;white-space:nowrap}
+td:last-child{color:#111;font-weight:500;word-break:break-all}
+.orgbar{width:100%;max-width:640px;background:#fff;border:1px solid #d6dfeb;border-top:none;padding:13px 24px;font-size:14px;color:#33414f;text-align:center}
+.orgbar b{color:#1a3d6e}
+.sealrow{width:100%;max-width:640px;background:#fff;border:1px solid #d6dfeb;border-top:none;border-radius:0 0 14px 14px;padding:12px 24px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:#7b899a}
+.sealrow .tag{display:inline-block;border:1px dashed #c9d4e2;border-radius:20px;padding:4px 12px;margin-top:4px}
+.footer{max-width:640px;margin-top:16px;text-align:center;color:#9aa6b5;font-size:11px;line-height:1.8}
+.err{text-align:center;padding:44px 20px;color:#c3272b;font-size:16px;line-height:2}
+@media(max-width:480px){td{padding:10px 6px;font-size:14px}td:first-child{width:92px}.card{padding:16px}}
 </style></head><body>
-<div class="head"><h1>从业人员健康检查合格证明 · 查验结果</h1>
-<div class="sub" id="sub">体检单位：<span id="orgName">—</span></div></div>
-<div class="card" id="card"></div><div class="footer" id="ft"></div>
+<div class="govbar"><span>全国从业人员健康检查信息查询服务</span><span class="r">查验结果</span></div>
+<div class="head">
+  <div class="crest"><svg width="52" height="52" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="#c3272b"/><circle cx="26" cy="26" r="19.5" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M26 12l4 9 10 1-7.4 6.6 2.1 9.7L26 33.3l-9.7 5 2.1-9.7L11 22l10-1z" fill="#fff"/></svg></div>
+  <h1>从业人员健康检查合格证明</h1>
+  <div class="sub">查验结果 · 从业人员预防性健康检查信息</div>
+</div>
+<div class="refbar"><span id="refNo">查验编号：—</span><span id="refTime">查验时间：—</span></div>
+<div class="card" id="card"></div>
+<div class="orgbar">体检单位：<b id="orgName">—</b></div>
+<div class="sealrow"><div><div>查验状态</div><div class="tag" id="sealTag">—</div></div><div style="text-align:right"><div>数据提供</div><div class="tag">健康检查信息系统</div></div></div>
+<div class="footer" id="ft"></div>
 <script>
 function getNo(){var p=new URLSearchParams(location.search);return p.get('no')||p.get('jkz')||'';}
 function esc(s){return String(s||'').replace(/[<>&"']/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c];});}
+function pad(n){return (n<10?'0':'')+n;}
+function ts(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());}
+function setTime(){
+  document.getElementById('refTime').textContent='查验时间：'+ts();
+  document.getElementById('ft').textContent='本页面为查验结果，信息以健康检查信息系统登记为准 · 查询时间 '+ts();
+}
 function paint(db){
   var no=getNo(), card=document.getElementById('card'), rec=no&&db?db[no]:null;
-  if(!db){card.innerHTML='<div class="err">查验服务数据未载入<br>请稍后重试</div>';return;}
-  if(!no){card.innerHTML='<div class="err">二维码信息不完整<br>请重新扫描证件上的二维码</div>';return;}
-  if(!rec){card.innerHTML='<div class="err">查无此证<br>编号 '+esc(no)+' 未在系统中登记</div>';return;}
+  document.getElementById('refNo').textContent='查验编号：'+(no?no.slice(-12):'—');
+  setTime();
+  if(!db){card.innerHTML='<div class="err">查验服务数据未载入<br>请稍后重试</div>';document.getElementById('sealTag').textContent='数据异常';return;}
+  if(!no){card.innerHTML='<div class="err">二维码信息不完整<br>请重新扫描证件上的二维码</div>';document.getElementById('sealTag').textContent='信息不完整';return;}
+  if(!rec){card.innerHTML='<div class="err">查无此证<br>编号 '+esc(no)+' 未在系统中登记</div>';document.getElementById('sealTag').textContent='查无此证';document.getElementById('orgName').textContent='—';return;}
   var rows=[['证件编号',no],['姓　　名',rec.name],['性　　别',rec.sex],['身份证号',rec.idcard],
     ['工　　种',rec.job],['发证机构',rec.org],['发证日期',rec.issue],['有效期至',rec.expire],
     ['体检结论',rec.result]].map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>';}).join('');
+  document.getElementById('orgName').textContent=rec.org||'—';
   var expStr=String(rec.expire||'').replace(/[年月]/g,'-').replace(/日/,'').replace(/\s/g,'');
   var expired=false;
-  if(expStr){
-    var d=new Date(expStr.replace(/-/g,'/'));
-    if(!isNaN(d.getTime()) && d.getTime() < Date.now()) expired=true;
-  }
-  var orgEl=document.getElementById('orgName');
-  if(orgEl)orgEl.textContent=rec.org||'—';
+  if(expStr){var d=new Date(expStr.replace(/-/g,'/'));if(!isNaN(d.getTime())&&d.getTime()<Date.now())expired=true;}
   if(expired){
+    document.getElementById('sealTag').textContent='已过有效期';
     card.innerHTML='<div class="result-badge"><span class="fail">✗ 已过有效期</span></div><table>'+rows+'</table>';
     return;
   }
+  document.getElementById('sealTag').textContent='查验通过 · 有效';
   card.innerHTML='<div class="result-badge"><span class="ok">✓ 查验通过 · '+esc(rec.result)+'</span></div><table>'+rows+'</table>';
 }
 (function(){
@@ -50,5 +76,4 @@ function paint(db){
   x.onerror=function(){paint(null);};
   x.send();
 })();
-document.getElementById('ft').textContent='查询时间：'+new Date().toLocaleString('zh-CN')+' · 本页信息仅供查验参考';
 </script></body></html>
