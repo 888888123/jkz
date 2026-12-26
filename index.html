@@ -29,6 +29,16 @@ function paint(db){
   var rows=[['证件编号',no],['姓　　名',rec.name],['性　　别',rec.sex],['身份证号',rec.idcard],
     ['工　　种',rec.job],['发证机构',rec.org],['发证日期',rec.issue],['有效期至',rec.expire],
     ['体检结论',rec.result]].map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>';}).join('');
+  var expStr=String(rec.expire||'').replace(/[年月]/g,'-').replace(/日/,'').replace(/\s/g,'');
+  var expired=false;
+  if(expStr){
+    var d=new Date(expStr.replace(/-/g,'/'));
+    if(!isNaN(d.getTime()) && d.getTime() < Date.now()) expired=true;
+  }
+  if(expired){
+    card.innerHTML='<div class="result-badge"><span class="fail">✗ 已过有效期</span></div><table>'+rows+'</table>';
+    return;
+  }
   card.innerHTML='<div class="result-badge"><span class="ok">✓ 查验通过 · '+esc(rec.result)+'</span></div><table>'+rows+'</table>';
 }
 (function(){
