@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>健康证查验</title>
+<style>*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f0f4f8;color:#222;padding:20px;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+.head{width:100%;max-width:640px;background:#1a3d6e;color:#fff;padding:20px 24px;border-radius:14px 14px 0 0;text-align:center}
+.head h1{font-size:20px;font-weight:700}.head .sub{font-size:13px;opacity:.85;margin-top:6px}
+.card{width:100%;max-width:640px;background:#fff;border-radius:0 0 14px 14px;padding:24px;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.result-badge{text-align:center;margin-bottom:20px}
+.result-badge .ok{display:inline-block;background:#e8f7ee;color:#1a8a4a;font-size:22px;font-weight:700;padding:10px 32px;border-radius:24px}
+.result-badge .fail{display:inline-block;background:#fdeae9;color:#c3272b;font-size:22px;font-weight:700;padding:10px 32px;border-radius:24px}
+table{width:100%;border-collapse:collapse}td{padding:12px 8px;font-size:15px;border-bottom:1px solid #eef1f5}
+td:first-child{color:#666;width:110px;white-space:nowrap}td:last-child{color:#111;font-weight:500;word-break:break-all}
+.footer{margin-top:20px;text-align:center;color:#999;font-size:12px}
+.err{text-align:center;padding:40px;color:#c3272b;font-size:16px;line-height:2}
+</style></head><body>
+<div class="head"><h1>从业人员健康检查合格证明 · 查验结果</h1>
+<div class="sub">数据来源：从业人员健康检查信息平台</div></div>
+<div class="card" id="card"></div><div class="footer" id="ft"></div>
+<script>
+function getNo(){var p=new URLSearchParams(location.search);return p.get('no')||p.get('jkz')||'';}
+function esc(s){return String(s||'').replace(/[<>&"']/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c];});}
+function paint(db){
+  var no=getNo(), card=document.getElementById('card'), rec=no&&db?db[no]:null;
+  if(!db){card.innerHTML='<div class="err">查验服务数据未载入<br>请稍后重试</div>';return;}
+  if(!no){card.innerHTML='<div class="err">二维码信息不完整<br>请重新扫描证件上的二维码</div>';return;}
+  if(!rec){card.innerHTML='<div class="err">查无此证<br>编号 '+esc(no)+' 未在系统中登记</div>';return;}
+  var rows=[['证件编号',no],['姓　　名',rec.name],['性　　别',rec.sex],['身份证号',rec.idcard],
+    ['工　　种',rec.job],['发证机构',rec.org],['发证日期',rec.issue],['有效期至',rec.expire],
+    ['体检结论',rec.result]].map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>';}).join('');
+  card.innerHTML='<div class="result-badge"><span class="ok">✓ 查验通过 · '+esc(rec.result)+'</span></div><table>'+rows+'</table>';
+}
+(function(){
+  var x=new XMLHttpRequest();
+  x.open('GET','./verify_db.json?t='+Date.now(),true);
+  x.onload=function(){var db=null;try{db=JSON.parse(x.responseText);}catch(e){db=null;}paint(db);};
+  x.onerror=function(){paint(null);};
+  x.send();
+})();
+document.getElementById('ft').textContent='查询时间：'+new Date().toLocaleString('zh-CN')+' · 本页信息仅供查验参考';
+</script></body></html>
