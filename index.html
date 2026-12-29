@@ -56,7 +56,9 @@ function paint(db){
   if(!rec){card.innerHTML='<div class="err">查无此证<br>编号 '+esc(no)+' 未在系统中登记</div>';document.getElementById('sealTag').textContent='查无此证';document.getElementById('orgName').textContent='—';return;}
   var rows=[['证件编号',no],['姓　　名',rec.name],['性　　别',rec.sex],['身份证号',rec.idcard],
     ['工　　种',rec.job],['发证机构',rec.org],['发证日期',rec.issue],['有效期至',rec.expire],
-    ['体检结论',rec.result]].map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>';}).join('');
+    ['体检结论',rec.result]];
+  if(rec.seal)rows.push(['防伪编码',rec.seal]);
+  rows=rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>';}).join('');
   document.getElementById('orgName').textContent=rec.org||'—';
   var expStr=String(rec.expire||'').replace(/[年月]/g,'-').replace(/日/,'').replace(/\s/g,'');
   var expired=false;
@@ -64,6 +66,12 @@ function paint(db){
   if(expired){
     document.getElementById('sealTag').textContent='已过有效期';
     card.innerHTML='<div class="result-badge"><span class="fail">✗ 已过有效期</span></div><table>'+rows+'</table>';
+    return;
+  }
+  var qs=new URLSearchParams(location.search).get('seal');
+  if(qs && rec.seal && qs!==String(rec.seal)){
+    document.getElementById('sealTag').textContent='防伪码不一致';
+    card.innerHTML='<div class="result-badge"><span class="fail">✗ 防伪码校验不通过</span></div><table>'+rows+'</table>';
     return;
   }
   document.getElementById('sealTag').textContent='查验通过 · 有效';
